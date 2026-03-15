@@ -1,4 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Playlist Generator MVP
+Spotify playlist generator that builds ultra-specific playlists from a user’s own saved library using structured filters.
+## Stack
+- Next.js App Router (frontend + API routes)
+- Supabase (Postgres + Auth)
+- n8n (async enrichment workflow)
+- Spotify API
+## Current MVP Scope
+- Spotify OAuth via Supabase
+- Library import (`/api/library/import`)
+- Library status polling (`/api/library/status`)
+- Query preview (`/api/query/search`)
+- Playlist creation (`/api/playlist/generate`)
+- UI pages: `/login`, `/dashboard`, `/query-builder`, `/playlist-preview`, `/library-status`
+## Setup
+1. Install dependencies:
+```bash path=null start=null
+npm install
+```
+2. Copy `.env.example` to `.env.local` and fill required values.
+3. Run development server:
+```bash path=null start=null
+npm run dev
+```
+4. Apply Supabase migration in `supabase/migrations/20260314100000_init_playlist_generator.sql`.
+## Environment Variables
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `SPOTIFY_CLIENT_ID`
+- `SPOTIFY_CLIENT_SECRET`
+- `N8N_ENRICH_WEBHOOK_URL`
+- `NEXT_PUBLIC_APP_URL` (optional; defaults to request origin)
+## Notes
+- n8n enrichment must use Spotify Client Credentials flow for metadata APIs.
+- Metadata is globally cached and should not be enriched twice for known tracks.
 
 ## Getting Started
 
